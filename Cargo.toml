@@ -1,0 +1,21 @@
+[package]
+name = "oxstyle-zed"
+version = "0.3.0"
+edition = "2024"
+rust-version = "1.100.0"
+authors = ["outslept"]
+license = "MIT"
+repository = "https://github.com/oxstyle/oxstyle-zed"
+homepage = "https://github.com/oxstyle/oxstyle-zed#readme"
+description = "Zed extension for the oxstyle language server"
+readme = "README.md"
+keywords = ["css", "scss", "lint", "zed", "extension"]
+categories = ["development-tools", "text-editors"]
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+path = "src/lib.rs"
+
+[dependencies]
+zed_extension_api = "0.7.0"
