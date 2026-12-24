@@ -1,5 +1,16 @@
 # Change Log
 
+## 0.4.0
+
+### Added
+
+- Resolve the language server from an explicit `lsp.oxstyle.binary.path`, an `oxstyle` package declared in the workspace `package.json`, an `oxstyle` executable on the worktree `PATH`, or an automatically installed `oxstyle` npm package run with Node.js.
+- Add debug logging, `code_actions_kind` for `quickfix` and `source.fixAll.oxstyle`, and a basic example workspace.
+
+### Other
+
+- Manage versions, changelogs and releases with `release-plz`.
+
 ## 0.3.0
 
 ### Minor Changes

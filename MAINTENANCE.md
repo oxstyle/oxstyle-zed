@@ -7,7 +7,7 @@ To publish a new version of the Oxstyle extension for Zed, you need to submit a 
 ### Steps
 
 1. **Merge the latest release PR** in https://github.com/oxstyle/oxstyle-zed/pulls
-   - `release-plz` updates `Cargo.toml`, `Cargo.lock`, `CHANGELOG.md` and `extension.toml`
+   - The Release workflow updates `Cargo.toml`, `Cargo.lock`, `CHANGELOG.md` and `extension.toml`
 
 2. **Create a PR to the Zed extensions repository**:
    - Fork https://github.com/zed-industries/extensions if you haven't already
