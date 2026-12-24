@@ -1,0 +1,28 @@
+{
+  "lsp": {
+    "oxstyle": {
+      "settings": {
+        "validate": ["css", "postcss", "scss", "less", "sass"],
+        "snippet": ["css", "postcss", "scss", "less", "sass"]
+      }
+    }
+  },
+  "languages": {
+    "CSS": {
+      "language_servers": ["oxstyle", "..."],
+      "formatter": [{ "code_action": "source.fixAll.oxstyle" }]
+    },
+    "SCSS": {
+      "language_servers": ["oxstyle", "..."],
+      "formatter": [{ "code_action": "source.fixAll.oxstyle" }]
+    },
+    "LESS": {
+      "language_servers": ["oxstyle", "..."],
+      "formatter": [{ "code_action": "source.fixAll.oxstyle" }]
+    },
+    "SASS": {
+      "language_servers": ["oxstyle", "..."],
+      "formatter": [{ "code_action": "source.fixAll.oxstyle" }]
+    }
+  }
+}

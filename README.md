@@ -37,7 +37,14 @@ git clone https://github.com/oxstyle/oxstyle-zed.git
 3. Select the root of the `oxstyle-zed` checkout. This directory contains `extension.toml`.
 4. Zed builds the Rust extension and loads it as the dev extension `oxstyle-lsp`.
 
-After changing `src/lib.rs`, rebuild or reinstall the dev extension from the Extensions page.
+After changing `src/oxstyle.rs`, rebuild or reinstall the dev extension from the Extensions page.
+
+The extension finds the language server in this order:
+
+1. `lsp.oxstyle.binary.path`, an executable path with optional `arguments` and `env`.
+2. An `oxstyle` package declared in the workspace `package.json`, run from `node_modules/oxstyle/src-js/cli.js` with Node.js.
+3. An `oxstyle` executable on the worktree `PATH`.
+4. The latest `oxstyle` npm package, installed into the extension directory and run with Node.js.
 
 To use a locally built language server instead, build it in an Oxstyle checkout:
 
@@ -56,8 +63,6 @@ cargo build --locked --release --bin oxstyle
   }
 }
 ```
-
-Without `lsp.oxstyle.binary.path`, the extension uses `oxstyle` from the worktree `PATH` or downloads the matching Oxstyle release.
 
 ## Configure
 
@@ -100,8 +105,7 @@ If diagnostics do not appear, run `zed: open log` or start Zed with `zed --foreg
 ## Development
 
 ```sh
-cargo test --locked
-cargo clippy --locked --target wasm32-wasip2 -- -D warnings
+just ready
 cargo build --locked --release --target wasm32-wasip2
 ```
 
