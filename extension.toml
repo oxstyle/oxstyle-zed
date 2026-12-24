@@ -4,7 +4,7 @@ id = "oxstyle-lsp"
 name = "oxstyle"
 repository = "https://github.com/oxstyle/oxstyle-zed"
 schema_version = 1
-version = "0.3.0"
+version = "0.4.0"
 
 [language_servers.oxstyle]
 code_actions_kind = ["quickfix", "source.fixAll.oxstyle"]
