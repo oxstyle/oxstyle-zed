@@ -15,7 +15,15 @@ publish = false
 
 [lib]
 crate-type = ["cdylib"]
-path = "src/lib.rs"
+path = "src/oxstyle.rs"
 
 [dependencies]
+log = "0.4.29"
+simple_logger = "5.1.0"
 zed_extension_api = "0.7.0"
+
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+debug = false
