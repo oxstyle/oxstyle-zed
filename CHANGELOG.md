@@ -1,5 +1,11 @@
 # Change Log
 
+## 0.3.1
+
+### Patch Changes
+
+- [`0b5e2bd`](https://github.com/oxstyle/oxstyle-zed/commit/0b5e2bd43ebfc06584572b495141c00395a33fb6) Thanks [@outslept](https://github.com/outslept)! - Use Zed's `SASS` language name and drop the unused `PostCSS` language entry so Sass files attach to the server. Keep `--lsp` when custom server arguments are configured. Document the SCSS and LESS language extensions and enable fix on save for SCSS, Less and Sass in the example configuration.
+
 ## 0.3.0
 
 ### Minor Changes
