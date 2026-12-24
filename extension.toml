@@ -9,11 +9,10 @@ repository = "https://github.com/oxstyle/oxstyle-zed"
 [language_servers.oxstyle]
 name = "oxstyle"
 language = "CSS"
-languages = ["CSS", "SCSS", "LESS", "Sass", "PostCSS"]
+languages = ["CSS", "SCSS", "LESS", "SASS"]
 
 [language_servers.oxstyle.language_ids]
 "CSS" = "css"
 "SCSS" = "scss"
 "LESS" = "less"
-"Sass" = "sass"
-"PostCSS" = "postcss"
+"SASS" = "sass"

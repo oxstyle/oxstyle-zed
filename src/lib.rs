@@ -58,7 +58,7 @@ fn build_command(
     arguments: Option<Vec<String>>,
     env: Vec<(String, String)>,
 ) -> zed::Command {
-    let args = arguments
+    let mut args = arguments
         .filter(|arguments| !arguments.is_empty())
         .unwrap_or_else(|| {
             LANGUAGE_SERVER_ARGS
@@ -66,6 +66,9 @@ fn build_command(
                 .map(|argument| (*argument).to_owned())
                 .collect()
         });
+    if !args.iter().any(|argument| argument == "--lsp") {
+        args.insert(0, "--lsp".to_owned());
+    }
     zed::Command { command, args, env }
 }
 
@@ -272,19 +275,32 @@ mod tests {
     }
 
     #[test]
-    fn custom_command_args_replace_the_default() {
+    fn custom_command_args_keep_lsp_mode() {
         let command = build_command(
             "oxstyle".to_owned(),
-            Some(vec!["--lsp".to_owned(), "--config".to_owned()]),
+            Some(vec!["--config".to_owned(), "--lsp".to_owned()]),
             vec![("OXSTYLE_LOG_LEVEL".to_owned(), "debug".to_owned())],
         );
         assert_eq!(
             command.args,
-            vec!["--lsp".to_owned(), "--config".to_owned()]
+            vec!["--config".to_owned(), "--lsp".to_owned()]
         );
         assert_eq!(
             command.env,
             vec![("OXSTYLE_LOG_LEVEL".to_owned(), "debug".to_owned())]
+        );
+    }
+
+    #[test]
+    fn custom_command_args_without_lsp_still_start_the_language_server() {
+        let command = build_command(
+            "oxstyle".to_owned(),
+            Some(vec!["--config".to_owned()]),
+            Vec::new(),
+        );
+        assert_eq!(
+            command.args,
+            vec!["--lsp".to_owned(), "--config".to_owned()]
         );
     }
 }

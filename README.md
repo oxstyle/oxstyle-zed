@@ -39,7 +39,7 @@ git clone https://github.com/oxstyle/oxstyle-zed.git
 
 After changing `src/lib.rs`, rebuild or reinstall the dev extension from the Extensions page.
 
-To use a locally built language server from the same checkout:
+To use a locally built language server instead, build it in an Oxstyle checkout:
 
 ```sh
 cargo build --locked --release --bin oxstyle
@@ -61,21 +61,31 @@ Without `lsp.oxstyle.binary.path`, the extension uses `oxstyle` from the worktre
 
 ## Configure
 
-Settings live under `lsp.oxstyle.settings`. For example, enable SCSS, Less and Sass and fix on save:
+Install the `SCSS & SASS` and `LESS` extensions so Zed recognizes those languages. Settings live under `lsp.oxstyle.settings`. For example, enable SCSS, Less and Sass, disable-comment completions and fix on save:
 
 ```json
 {
   "lsp": {
     "oxstyle": {
       "settings": {
-        "validate": ["css", "postcss", "scss", "less", "sass"]
+        "validate": ["css", "postcss", "scss", "less", "sass"],
+        "snippet": ["css", "postcss", "scss", "less", "sass"]
       }
     }
   },
   "languages": {
-    "SCSS": { "language_servers": ["oxstyle", "..."] },
-    "LESS": { "language_servers": ["oxstyle", "..."] },
-    "Sass": { "language_servers": ["oxstyle", "..."] },
+    "SCSS": {
+      "language_servers": ["oxstyle", "..."],
+      "formatter": [{ "code_action": "source.fixAll.oxstyle" }]
+    },
+    "LESS": {
+      "language_servers": ["oxstyle", "..."],
+      "formatter": [{ "code_action": "source.fixAll.oxstyle" }]
+    },
+    "SASS": {
+      "language_servers": ["oxstyle", "..."],
+      "formatter": [{ "code_action": "source.fixAll.oxstyle" }]
+    },
     "CSS": {
       "formatter": [{ "code_action": "source.fixAll.oxstyle" }]
     }
